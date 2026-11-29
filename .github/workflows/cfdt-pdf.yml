@@ -49,6 +49,16 @@ jobs:
           pdftoppm -f 1 -l 1 -png -singlefile -r 130 "$PDF" apercu-cfdt-refonte/cfdt-la-separation-couverture
           test "$(stat -c%s apercu-cfdt-refonte/cfdt-la-separation-couverture.png)" -gt 10000
 
+      - name: Créer une archive téléchargeable du cahier
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfdt-la-separation-edition-documentaire-2026
+          path: |
+            apercu-cfdt-refonte/cfdt-la-separation-edition-documentaire.pdf
+            apercu-cfdt-refonte/cfdt-la-separation-couverture.png
+          retention-days: 30
+          if-no-files-found: error
+
       - name: Archiver le PDF dans le dépôt
         run: |
           git config user.name "github-actions[bot]"
