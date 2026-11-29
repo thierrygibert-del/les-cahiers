@@ -1,0 +1,58 @@
+name: Exporter le cahier CFDT en PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/export-cfdt-pdf.mjs"
+      - "apercu-cfdt-refonte/index.html"
+      - "apercu-cfdt-refonte/reader.js"
+      - ".github/workflows/cfdt-pdf.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  export-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le cahier
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Installer Chromium et Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Composer le PDF depuis les 32 sections originales
+        run: node tools/export-cfdt-pdf.mjs
+
+      - name: Vérifier pagination et texte extrait
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          PDF=apercu-cfdt-refonte/cfdt-la-separation-edition-documentaire.pdf
+          pdfinfo "$PDF" | grep -E "Pages:|Page size:"
+          pdftotext "$PDF" /tmp/cfdt-pdf-texte.txt
+          grep -q "Sophie Le Port" /tmp/cfdt-pdf-texte.txt
+          grep -q "70,11" /tmp/cfdt-pdf-texte.txt
+          grep -q "1997" /tmp/cfdt-pdf-texte.txt
+          test "$(pdfinfo "$PDF" | awk '/^Pages:/{print $2}')" -ge 5
+          test "$(stat -c%s "$PDF")" -gt 25000
+
+      - name: Archiver le PDF dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apercu-cfdt-refonte/cfdt-la-separation-edition-documentaire.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Ajouter l'édition PDF autonome du cahier CFDT"
+            git push
+          fi
