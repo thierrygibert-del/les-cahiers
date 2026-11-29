@@ -46,12 +46,14 @@ jobs:
           grep -q "1997" /tmp/cfdt-pdf-texte.txt
           test "$(pdfinfo "$PDF" | awk '/^Pages:/{print $2}')" -ge 5
           test "$(stat -c%s "$PDF")" -gt 25000
+          pdftoppm -f 1 -l 1 -png -singlefile -r 130 "$PDF" apercu-cfdt-refonte/cfdt-la-separation-couverture
+          test "$(stat -c%s apercu-cfdt-refonte/cfdt-la-separation-couverture.png)" -gt 10000
 
       - name: Archiver le PDF dans le dépôt
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apercu-cfdt-refonte/cfdt-la-separation-edition-documentaire.pdf
+          git add apercu-cfdt-refonte/cfdt-la-separation-edition-documentaire.pdf apercu-cfdt-refonte/cfdt-la-separation-couverture.png
           if ! git diff --cached --quiet; then
             git commit -m "Ajouter l'édition PDF autonome du cahier CFDT"
             git push
