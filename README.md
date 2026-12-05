@@ -13,6 +13,9 @@ Ce dépôt est la **source canonique des éditions HTML** du cahier NAZA. Les fi
 | Cahier illustré public : 10 cartes | [feuilleter.html](https://thierrygibert-del.github.io/les-cahiers/feuilleter.html) | 14/11/2026 |
 | Contre-enquête intégrale en lecture web | [index.html](https://thierrygibert-del.github.io/les-cahiers/) | Texte et addendum au 13/11/2026 |
 | PDF consolidé de référence : 12 pages | [WordPress – PDF](https://thierrygibert15.wordpress.com/wp-content/uploads/2026/11/les-cahiers-01-naza-edition-consolidee-13-11-2026.pdf) | 13/11/2026 |
+| PDF TG avec nouvelle couverture, même texte intérieur | [WordPress – Édition graphique du 05/12](https://thierrygibert15.wordpress.com/wp-content/uploads/2026/12/tg-naza-dossier-01-edition-graphique-05-12-2026.pdf) | 05/12/2026 — fichier prêt, liens de la collection non remplacés |
+| Audit des cartes 2 à 10 | [Google Docs – QA mobile et sources](https://docs.google.com/document/d/1fDRpbzjYtS0MLx16fTHnH8J-TCh0SPeGHze0JCQieyQ/edit) | 05/12/2026 |
+| Modèle éditorial TG | [MODELE_EDITORIAL_TG.md](./MODELE_EDITORIAL_TG.md) | 05/12/2026 |
 | Page de collection | [WordPress – Dossiers Thierry Gibert](https://thierrygibert15.wordpress.com/publications/les-cahiers/) | Publiée |
 | Article initial et mises à jour | [WordPress – NAZA : vérifier avant de conclure](https://thierrygibert15.wordpress.com/2026/10/04/naza-verifier-avant-de-conclure/) | Depuis le 04/10/2026 |
 | Document maître de l'audit | [Google Docs – Audit et conclusions](https://docs.google.com/document/d/10s0nH2nXqqeR7Am3kfM7ia8gz_zi5EcCEqlGoEz9Tqw/edit) | Addendum du 13/11/2026 |
@@ -41,6 +44,15 @@ Les éditions de ce dépôt relèvent de la **marque personnelle Thierry Gibert*
 - **Monogramme TG officiel :** visuel PNG transparent fourni directement par l’auteur le 14 novembre 2026, publié dans la médiathèque WordPress (média ID 2882) à l’adresse [monogramme TG doré](https://thierrygibert15.wordpress.com/wp-content/uploads/2026/11/tg-thierry-gibert-monogramme-dore.png). Il est utilisé en tête des deux éditions GitHub et dans les présentations WordPress NAZA. **Ne pas le redessiner**. Sa correspondance avec l’actif Canva historique `MAHYnSu9qxM` reste à documenter. Le paraphe classique est distinct et non ajouté.
 - Le PDF consolidé du 13/11/2026 est conservé dans son état documentaire d'origine : il identifie déjà l'auteur mais ne reprend pas encore la signature complète, qui sera introduite dans une édition ultérieure explicitement datée.
 - Les contenus de marque CFDT, SGCD, UFAL et En Avant Aurillac suivent leurs propres kits et chartes.
+
+## Contrôle du 5 décembre 2026
+
+- `feuilleter.html` a été audité sur un gabarit local représentatif, de 320 à 1440 px. La carte 2 a été recompactée pour éviter le débordement à 320 px.
+- La carte 3 distingue les fonctions de Habsora et de Lavender sans suggérer un enchaînement automatique entre les deux outils.
+- Les cartes 3, 5, 6 et 8 renvoient à des références plus directement pertinentes : +972, Human Rights Watch, incident Airwars ISPT0783, enquête WCK de Tsahal et règles 1, 14 et 15 du CICR.
+- Le déploiement GitHub du commit `4fefd00c` a réussi. Le contrôle final dans Safari iOS reste à effectuer sur l'appareil du lecteur.
+- Une **nouvelle couverture TG** a été créée pour l'édition PDF du 5 décembre : les onze pages intérieures ont été comparées au PDF du 13 novembre et leur texte est identique. Le nouveau fichier est conservé dans Drive et ajouté à la médiathèque WordPress sans écraser l'ancienne version.
+- Le [modèle éditorial TG](./MODELE_EDITORIAL_TG.md) formalise la méthode et la charte pour les prochains numéros.
 
 ## Règles de mise à jour
 
